@@ -1,15 +1,13 @@
 class Solution {
 public:
     bool isPalindrome(int x) {
-        long a=0;int temp=x;int y;
-        if(x<0){
-            return false;
+        int temp=x;
+        long long result=0;
+        while(temp>0){
+            int a=temp%10;
+            result=result*10+a;
+            temp=temp/10;
         }
-        while(x>0){
-            y=x%10;
-            a=a*10+y;
-            x=x/10;
-        }
-            return temp==a;
-        }
+        return result==x;
+    }
 };
